@@ -1,0 +1,40 @@
+---
+import type { GetStaticPaths } from 'astro';
+import { render, type CollectionEntry } from 'astro:content';
+import ArticleLayout from '@/layouts/ArticleLayout.astro';
+import { formatDate, getPublishedNotes } from '@/lib/content';
+
+export const getStaticPaths = (async () => {
+  const notes = await getPublishedNotes();
+  return notes.map((note) => ({ params: { id: note.id }, props: { note } }));
+}) satisfies GetStaticPaths;
+
+const { note } = Astro.props as { note: CollectionEntry<'notes'> };
+const { Content } = await render(note);
+---
+
+<ArticleLayout
+  title={note.data.title}
+  description={note.data.description}
+  backHref="/#notes"
+  backLabel="All notes"
+>
+  <Fragment slot="header">
+    <time
+      datetime={note.data.date.toISOString()}
+      class="text-sm text-muted"
+      data-reveal
+      style="--delay: 60ms"
+    >
+      {formatDate(note.data.date)}
+    </time>
+    <h1 class="heading-lg mt-4" data-reveal style="--delay: 120ms">
+      {note.data.title}
+    </h1>
+    <p class="mt-5 text-xl leading-relaxed text-muted" data-reveal style="--delay: 180ms">
+      {note.data.description}
+    </p>
+  </Fragment>
+
+  <Content />
+</ArticleLayout>

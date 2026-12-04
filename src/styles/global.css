@@ -1,0 +1,204 @@
+@import 'tailwindcss';
+@plugin '@tailwindcss/typography';
+
+/* Dark mode follows the data-theme attribute set by the theme script in BaseLayout. */
+@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
+
+/* ---------------------------------------------------------------------------
+   Design tokens
+   Raw values live here as CSS variables so light/dark can swap them;
+   @theme inline maps them to Tailwind utilities (bg-canvas, text-ink, ...).
+--------------------------------------------------------------------------- */
+:root {
+  --canvas: #fbf8f3; /* warm paper */
+  --surface: #ffffff;
+  --sunken: #f4efe7;
+  --ink: #1d1b18; /* warm charcoal */
+  --muted: #6b645b;
+  --line: rgb(29 27 24 / 0.08);
+  --accent: #c8602b; /* terracotta */
+  --accent-ink: #a64d1c; /* accent dark enough for body-size text */
+  --accent-soft: #f6e3d3;
+  --glow-1: rgb(232 128 74 / 0.35);
+  --glow-2: rgb(240 178 92 / 0.3);
+  color-scheme: light;
+}
+
+[data-theme='dark'] {
+  --canvas: #14120f;
+  --surface: #1c1915;
+  --sunken: #191612;
+  --ink: #f3eee6;
+  --muted: #a39a8e;
+  --line: rgb(243 238 230 / 0.09);
+  --accent: #e8804a;
+  --accent-ink: #f0a06f;
+  --accent-soft: rgb(232 128 74 / 0.14);
+  --glow-1: rgb(232 128 74 / 0.22);
+  --glow-2: rgb(240 178 92 / 0.14);
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-sunken: var(--sunken);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-soft: var(--accent-soft);
+}
+
+@theme {
+  --font-sans:
+    'Inter Variable', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI',
+    sans-serif;
+  --ease-apple: cubic-bezier(0.22, 1, 0.36, 1);
+  --animate-drift: drift 18s ease-in-out infinite alternate;
+
+  @keyframes drift {
+    0% {
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+    100% {
+      transform: translate3d(4%, -6%, 0) scale(1.08);
+    }
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Base
+--------------------------------------------------------------------------- */
+@layer base {
+  html {
+    @apply bg-canvas text-ink antialiased;
+    font-feature-settings:
+      'cv11' 1,
+      'ss01' 1; /* Inter: single-storey a, open digits */
+    text-rendering: optimizeLegibility;
+    scroll-padding-top: 5rem;
+  }
+
+  body {
+    @apply min-h-dvh font-sans;
+    transition:
+      background-color 0.4s var(--ease-apple),
+      color 0.4s var(--ease-apple);
+  }
+
+  ::selection {
+    background: var(--accent-soft);
+    color: var(--ink);
+  }
+
+  :focus-visible {
+    @apply rounded-md outline-2 outline-offset-4 outline-accent;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Components
+--------------------------------------------------------------------------- */
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-6xl px-6 sm:px-8;
+  }
+
+  .eyebrow {
+    @apply text-sm font-medium tracking-wide text-accent-ink;
+  }
+
+  .heading-xl {
+    @apply text-[clamp(2.75rem,7.5vw,5.75rem)] leading-[1.02] font-semibold tracking-[-0.04em];
+  }
+
+  .heading-lg {
+    @apply text-[clamp(2rem,4.5vw,3.5rem)] leading-[1.05] font-semibold tracking-[-0.035em];
+  }
+
+  .text-gradient {
+    background: linear-gradient(100deg, #c8602b 0%, #e8804a 45%, #f0b25c 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .btn {
+    @apply inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-[0.95rem] font-medium transition duration-300 ease-apple active:scale-[0.97];
+  }
+
+  /* Use together with .btn: class="btn btn-primary" */
+  .btn-primary {
+    @apply bg-ink text-canvas hover:bg-accent hover:text-white;
+  }
+
+  .btn-ghost {
+    @apply text-ink ring-1 ring-line hover:bg-sunken;
+  }
+
+  .card {
+    @apply rounded-3xl bg-surface ring-1 ring-line;
+    box-shadow:
+      0 1px 2px rgb(29 27 24 / 0.04),
+      0 8px 24px -12px rgb(29 27 24 / 0.08);
+  }
+
+  .chip {
+    @apply inline-flex items-center rounded-full bg-sunken px-3 py-1 text-xs font-medium text-muted ring-1 ring-line;
+  }
+}
+
+/* Long-form text (case studies, notes) uses the same warm tokens in both themes. */
+.prose {
+  --tw-prose-body: color-mix(in oklab, var(--ink) 82%, var(--canvas));
+  --tw-prose-headings: var(--ink);
+  --tw-prose-lead: var(--muted);
+  --tw-prose-links: var(--accent-ink);
+  --tw-prose-bold: var(--ink);
+  --tw-prose-counters: var(--muted);
+  --tw-prose-bullets: var(--accent);
+  --tw-prose-hr: var(--line);
+  --tw-prose-quotes: var(--muted);
+  --tw-prose-quote-borders: var(--accent);
+  --tw-prose-captions: var(--muted);
+  --tw-prose-code: var(--ink);
+  --tw-prose-pre-code: var(--ink);
+  --tw-prose-pre-bg: var(--sunken);
+  --tw-prose-th-borders: var(--line);
+  --tw-prose-td-borders: var(--line);
+}
+
+/* ---------------------------------------------------------------------------
+   Scroll reveal (driven by the IntersectionObserver in BaseLayout).
+   Only hides content once JS has confirmed it will reveal it again.
+--------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: no-preference) {
+  .js [data-reveal] {
+    opacity: 0;
+    transform: translate3d(0, 28px, 0);
+    filter: blur(6px);
+    transition:
+      opacity 1s var(--ease-apple),
+      transform 1s var(--ease-apple),
+      filter 1s var(--ease-apple);
+    transition-delay: var(--delay, 0ms);
+  }
+
+  .js [data-reveal].is-visible {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

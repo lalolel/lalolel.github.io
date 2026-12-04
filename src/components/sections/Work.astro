@@ -1,0 +1,76 @@
+---
+import SectionHeader from '@/components/SectionHeader.astro';
+import StatusBadge from '@/components/StatusBadge.astro';
+import Roadmap from '@/components/Roadmap.astro';
+import ProjectGrid, { type ProjectCard } from '@/components/react/ProjectGrid';
+import { getProjects, hasPage } from '@/lib/content';
+
+const projects = await getProjects();
+const featured = projects.filter((p) => p.data.featured && hasPage(p));
+const rest = projects.filter((p) => !featured.includes(p));
+
+const cards: ProjectCard[] = rest.map((p) => ({
+  id: p.id,
+  title: p.data.title,
+  summary: p.data.summary,
+  status: p.data.status,
+  tags: p.data.tags,
+  href: hasPage(p) ? `/projects/${p.id}/` : null,
+}));
+---
+
+<section id="work" class="py-24 sm:py-32">
+  <div class="container-page">
+    <SectionHeader
+      eyebrow="Work"
+      title="Fewer projects, explained properly."
+      description="Each project gets a full write-up: the problem, the architecture, the trade-offs, and what I learned along the way."
+    />
+
+    {featured.map((project) => (
+      <a
+        href={`/projects/${project.id}/`}
+        class="card group mt-14 grid overflow-hidden transition-transform duration-500 ease-apple hover:-translate-y-1 lg:grid-cols-[1.35fr_1fr]"
+        data-reveal
+      >
+        <div class="relative flex flex-col justify-between gap-10 p-8 sm:p-12">
+          <div
+            class="pointer-events-none absolute -top-24 -left-24 size-72 rounded-full opacity-70 blur-3xl transition-opacity duration-700 group-hover:opacity-100"
+            style="background: radial-gradient(circle, var(--glow-1), transparent 70%)"
+            aria-hidden="true"
+          />
+          <div class="relative">
+            <div class="flex flex-wrap items-center gap-3">
+              <StatusBadge status={project.data.status} />
+              <span class="text-sm text-muted">Featured project</span>
+            </div>
+            <h3 class="mt-6 text-4xl font-semibold tracking-[-0.03em] sm:text-5xl">
+              {project.data.title}
+            </h3>
+            <p class="mt-4 max-w-md text-lg leading-relaxed text-muted">{project.data.summary}</p>
+          </div>
+          <div class="relative flex flex-wrap items-center gap-2">
+            {project.data.tags.map((tag) => (
+              <span class="chip">{tag}</span>
+            ))}
+            <span class="ml-auto inline-flex items-center gap-1.5 text-sm font-medium text-accent-ink">
+              Read the case study
+              <span class="transition-transform duration-300 ease-apple group-hover:translate-x-1">
+                →
+              </span>
+            </span>
+          </div>
+        </div>
+        <div class="border-t border-line bg-sunken/60 p-8 sm:p-12 lg:border-t-0 lg:border-l">
+          <Roadmap milestones={project.data.milestones} />
+        </div>
+      </a>
+    ))}
+
+    {cards.length > 0 && (
+      <div class="mt-20" data-reveal>
+        <ProjectGrid client:visible projects={cards} />
+      </div>
+    )}
+  </div>
+</section>

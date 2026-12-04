@@ -1,0 +1,22 @@
+---
+import { site } from '@/data/site';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="border-t border-line">
+  <div class="container-page flex flex-col gap-3 py-10 text-sm text-muted sm:flex-row sm:items-center sm:justify-between">
+    <p>
+      © {year} {site.name}
+    </p>
+    <p>
+      Built with Astro &amp; Tailwind &middot;{' '}
+      <a
+        href="https://github.com/lalolel/lalolel.github.io"
+        class="underline decoration-line underline-offset-4 transition-colors hover:text-ink hover:decoration-accent"
+      >
+        Source
+      </a>
+    </p>
+  </div>
+</footer>

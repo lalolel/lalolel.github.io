@@ -1,0 +1,54 @@
+---
+import type { Project } from '@/lib/content';
+
+interface Props {
+  milestones: Project['data']['milestones'];
+}
+
+const { milestones } = Astro.props;
+const done = milestones.filter((m) => m.state === 'done').length;
+const stateText = { done: 'Done', active: 'In progress', next: 'Up next' } as const;
+---
+
+{milestones.length > 0 && (
+  <div>
+    <div class="flex items-baseline justify-between text-sm">
+      <h3 class="font-semibold text-ink">Roadmap</h3>
+      <p class="text-muted tabular-nums">
+        {done} / {milestones.length} complete
+      </p>
+    </div>
+    <ol class="mt-5 space-y-3.5">
+      {milestones.map((m) => (
+        <li class="flex items-center gap-3 text-sm">
+          <span
+            class:list={[
+              'grid size-5 shrink-0 place-items-center rounded-full',
+              m.state === 'done' && 'bg-accent text-white',
+              m.state === 'active' && 'ring-2 ring-accent',
+              m.state === 'next' && 'ring-1 ring-line',
+            ]}
+            aria-hidden="true"
+          >
+            {m.state === 'done' && (
+              <svg
+                class="size-3"
+                viewBox="0 0 12 12"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <path d="m2.5 6.5 2.5 2.5 4.5-5.5" />
+              </svg>
+            )}
+            {m.state === 'active' && <span class="size-2 rounded-full bg-accent" />}
+          </span>
+          <span class:list={[m.state === 'next' ? 'text-muted' : 'font-medium text-ink']}>
+            {m.label}
+          </span>
+          <span class="sr-only">({stateText[m.state]})</span>
+        </li>
+      ))}
+    </ol>
+  </div>
+)}

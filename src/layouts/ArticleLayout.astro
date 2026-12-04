@@ -1,0 +1,41 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  backHref?: string;
+  backLabel?: string;
+}
+
+const { title, description, backHref = '/#work', backLabel = 'All work' } = Astro.props;
+---
+
+<BaseLayout title={title} description={description}>
+  <article class="pt-32 pb-24 sm:pt-40">
+    <div class="container-page">
+      <a
+        href={backHref}
+        class="inline-flex items-center gap-1.5 text-sm text-muted transition-colors hover:text-ink"
+        data-reveal
+      >
+        <span aria-hidden="true">←</span>
+        {backLabel}
+      </a>
+
+      <header class="mt-8 max-w-3xl">
+        <slot name="header" />
+      </header>
+
+      <slot name="aside" />
+
+      <div
+        class="prose prose-lg mt-16 max-w-3xl prose-headings:font-semibold prose-headings:tracking-tight prose-a:underline-offset-4 prose-blockquote:font-normal prose-code:font-medium prose-code:before:content-none prose-code:after:content-none"
+        data-reveal
+        style="--delay: 200ms"
+      >
+        <slot />
+      </div>
+    </div>
+  </article>
+</BaseLayout>

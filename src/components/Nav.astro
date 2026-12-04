@@ -1,0 +1,50 @@
+---
+import ThemeToggle from '@/components/ThemeToggle.astro';
+import { nav, site } from '@/data/site';
+---
+
+<header
+  id="site-nav"
+  class="fixed inset-x-0 top-0 z-40 border-b border-transparent transition-[background-color,border-color,backdrop-filter] duration-500 ease-apple data-[scrolled]:border-line data-[scrolled]:bg-canvas/70 data-[scrolled]:backdrop-blur-xl data-[scrolled]:backdrop-saturate-150"
+>
+  <nav class="container-page flex h-16 items-center justify-between" aria-label="Main">
+    <a
+      href="/"
+      class="flex items-center gap-2.5 text-[0.95rem] font-semibold tracking-tight"
+      aria-label={`${site.name}, home`}
+    >
+      <span
+        class="grid size-8 place-items-center rounded-[0.6rem] bg-ink text-xs font-bold text-canvas"
+        aria-hidden="true"
+      >
+        {site.initials}
+      </span>
+      <span class="hidden sm:inline">{site.name}</span>
+    </a>
+
+    <div class="flex items-center gap-1 sm:gap-2">
+      <ul class="flex items-center gap-0.5 text-sm text-muted sm:gap-1">
+        {nav.map((item) => (
+          <li>
+            <a
+              href={item.href}
+              class="rounded-full px-3 py-2 transition-colors duration-300 hover:bg-sunken hover:text-ink"
+            >
+              {item.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+      <ThemeToggle />
+    </div>
+  </nav>
+</header>
+
+<script>
+  const header = document.getElementById('site-nav');
+  if (header) {
+    const update = () => header.toggleAttribute('data-scrolled', window.scrollY > 8);
+    update();
+    window.addEventListener('scroll', update, { passive: true });
+  }
+</script>

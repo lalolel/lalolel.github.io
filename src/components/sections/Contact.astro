@@ -1,0 +1,50 @@
+---
+import { site } from '@/data/site';
+
+const { email, resumeUrl, links } = site.contact;
+---
+
+<section id="contact" class="py-24 sm:py-32">
+  <div class="container-page">
+    <div
+      class="relative isolate overflow-hidden rounded-[2.5rem] bg-[#1d1b18] px-8 py-16 text-[#fbf8f3] dark:bg-surface dark:ring-1 dark:ring-line sm:px-16 sm:py-24"
+      data-reveal
+    >
+      <div
+        class="pointer-events-none absolute -right-32 -bottom-40 -z-10 size-[34rem] animate-drift rounded-full opacity-60 blur-3xl"
+        style="background: radial-gradient(circle, #e8804a, transparent 65%)"
+        aria-hidden="true"
+      ></div>
+
+      <p class="text-sm font-medium tracking-wide text-[#f0b25c]">Contact</p>
+      <h2 class="heading-lg mt-4 max-w-2xl">Let's build something worth trading on.</h2>
+      <p class="mt-5 max-w-xl text-lg leading-relaxed text-white/70">
+        I'm looking for internships and early-career roles in fintech. If you're working on
+        something in that space, I'd love to hear about it.
+      </p>
+
+      <div class="mt-10 flex flex-wrap gap-3">
+        {email && (
+          <a href={`mailto:${email}`} class="btn bg-[#fbf8f3] text-[#1d1b18] hover:bg-[#f0b25c]">
+            Email me
+          </a>
+        )}
+        {resumeUrl && (
+          <a href={resumeUrl} class="btn ring-1 ring-white/25 hover:bg-white/10">
+            Download résumé
+          </a>
+        )}
+        {links.map((link) => (
+          <a
+            href={link.href}
+            class="btn ring-1 ring-white/25 hover:bg-white/10"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {link.label} ↗
+          </a>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>

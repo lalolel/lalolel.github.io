@@ -1,0 +1,43 @@
+---
+import SectionHeader from '@/components/SectionHeader.astro';
+import { formatDate, getPublishedNotes } from '@/lib/content';
+
+// The whole section stays hidden until at least one note is published.
+const notes = (await getPublishedNotes()).slice(0, 4);
+---
+
+{notes.length > 0 && (
+  <section id="notes" class="py-24 sm:py-32">
+    <div class="container-page">
+      <SectionHeader
+        eyebrow="Build log"
+        title="Notes from the workbench."
+        description="Short write-ups on decisions, dead ends and things I learned while building."
+      />
+      <ul class="mt-14 divide-y divide-line border-y border-line" data-reveal>
+        {notes.map((note) => (
+          <li>
+            <a
+              href={`/notes/${note.id}/`}
+              class="group flex flex-col gap-1 py-6 sm:flex-row sm:items-baseline sm:gap-8"
+            >
+              <time
+                datetime={note.data.date.toISOString()}
+                class="w-40 shrink-0 text-sm text-muted tabular-nums"
+              >
+                {formatDate(note.data.date)}
+              </time>
+              <div class="flex-1">
+                <h3 class="text-lg font-semibold tracking-tight transition-colors duration-300 group-hover:text-accent-ink">
+                  {note.data.title}
+                  {note.data.draft && <span class="chip ml-2 align-middle">Draft</span>}
+                </h3>
+                <p class="mt-1 text-muted">{note.data.description}</p>
+              </div>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+)}

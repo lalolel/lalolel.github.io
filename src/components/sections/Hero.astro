@@ -1,0 +1,59 @@
+---
+import { site } from '@/data/site';
+---
+
+<section class="relative isolate overflow-hidden pt-36 pb-24 sm:pt-44 sm:pb-32">
+  <!-- Warm ambient glow -->
+  <div class="pointer-events-none absolute inset-0 -z-10" aria-hidden="true">
+    <div
+      class="absolute -top-40 left-1/2 size-[42rem] -translate-x-[60%] animate-drift rounded-full blur-3xl"
+      style="background: radial-gradient(circle, var(--glow-1), transparent 65%)"
+    ></div>
+    <div
+      class="absolute -top-20 left-1/2 size-[36rem] translate-x-[5%] animate-drift rounded-full blur-3xl [animation-delay:-9s]"
+      style="background: radial-gradient(circle, var(--glow-2), transparent 65%)"
+    ></div>
+  </div>
+
+  <div class="container-page">
+    <p class="eyebrow" data-reveal>
+      {site.hero.eyebrow}
+    </p>
+
+    <h1 class="heading-xl mt-5 max-w-4xl">
+      <span class="block" data-reveal style="--delay: 80ms">
+        {site.hero.headline[0]}
+      </span>
+      <span class="text-gradient block pb-2" data-reveal style="--delay: 180ms">
+        {site.hero.headline[1]}
+      </span>
+    </h1>
+
+    <p
+      class="mt-7 max-w-xl text-lg leading-relaxed text-muted sm:text-xl"
+      data-reveal
+      style="--delay: 300ms"
+    >
+      {site.hero.intro}
+    </p>
+
+    <div class="mt-10 flex flex-wrap gap-3" data-reveal style="--delay: 420ms">
+      <a href="#work" class="btn btn-primary">
+        See my work
+        <svg
+          class="size-4"
+          viewBox="0 0 16 16"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.6"
+          aria-hidden="true"
+        >
+          <path d="M8 3v10M3.5 8.5 8 13l4.5-4.5"></path>
+        </svg>
+      </a>
+      <a href="#contact" class="btn btn-ghost">
+        Get in touch
+      </a>
+    </div>
+  </div>
+</section>

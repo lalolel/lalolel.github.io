@@ -1,0 +1,83 @@
+---
+import type { GetStaticPaths } from 'astro';
+import { render } from 'astro:content';
+import ArticleLayout from '@/layouts/ArticleLayout.astro';
+import StatusBadge from '@/components/StatusBadge.astro';
+import Roadmap from '@/components/Roadmap.astro';
+import { getProjects, hasPage, type Project } from '@/lib/content';
+
+export const getStaticPaths = (async () => {
+  const projects = await getProjects();
+  return projects.filter(hasPage).map((project) => ({
+    params: { id: project.id },
+    props: { project },
+  }));
+}) satisfies GetStaticPaths;
+
+const { project } = Astro.props as { project: Project };
+const { Content } = await render(project);
+const { data } = project;
+
+const links = [
+  data.repo && { label: 'Source code', href: data.repo },
+  data.demo && { label: 'Live demo', href: data.demo },
+].filter((link): link is { label: string; href: string } => Boolean(link));
+---
+
+<ArticleLayout title={data.title} description={data.summary}>
+  <Fragment slot="header">
+    <div data-reveal style="--delay: 60ms">
+      <StatusBadge status={data.status} />
+    </div>
+    <h1 class="heading-xl mt-6" data-reveal style="--delay: 120ms">
+      {data.title}
+    </h1>
+    <p class="mt-6 text-xl leading-relaxed text-muted" data-reveal style="--delay: 180ms">
+      {data.summary}
+    </p>
+  </Fragment>
+
+  <div
+    slot="aside"
+    class="card mt-12 grid gap-10 p-8 sm:p-10 md:grid-cols-[1fr_1.3fr]"
+    data-reveal
+    style="--delay: 240ms"
+  >
+    <dl class="space-y-6 text-sm">
+      <div>
+        <dt class="font-semibold text-ink">Topics</dt>
+        <dd class="mt-2 flex flex-wrap gap-2">
+          {data.tags.map((tag) => (
+            <span class="chip">{tag}</span>
+          ))}
+        </dd>
+      </div>
+      {data.stack.length > 0 && (
+        <div>
+          <dt class="font-semibold text-ink">Stack</dt>
+          <dd class="mt-2 text-muted">{data.stack.join(' · ')}</dd>
+        </div>
+      )}
+      {links.length > 0 && (
+        <div>
+          <dt class="font-semibold text-ink">Links</dt>
+          <dd class="mt-2 flex flex-wrap gap-x-4 gap-y-1">
+            {links.map((link) => (
+              <a
+                href={link.href}
+                class="text-accent-ink underline-offset-4 hover:underline"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {link.label} ↗
+              </a>
+            ))}
+          </dd>
+        </div>
+      )}
+    </dl>
+    <Roadmap milestones={data.milestones} />
+  </div>
+
+  <Content />
+</ArticleLayout>
