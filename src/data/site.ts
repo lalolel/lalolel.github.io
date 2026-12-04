@@ -3,9 +3,9 @@
  * TODO is a placeholder that shows up on the live page.
  */
 export const site = {
-  name: 'Your Name', // TODO: your name
-  initials: 'YN', // TODO: shown in the nav logo
-  title: 'Your Name — Software & Markets', // TODO: browser tab / SEO title
+  name: 'Lauris L.',
+  initials: 'LL',
+  title: 'Lauris L. — Software & Markets',
   description:
     'Computer science student building software for financial markets. Currently working on MercuryATS, an algorithmic trading system.',
   url: 'https://lalolel.github.io',
